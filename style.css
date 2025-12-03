@@ -1,0 +1,118 @@
+:root {
+    /* Warna Tema Gelap */
+    --bg-color: #121212;
+    --board-bg: #1a1a1a;
+    --text-color: #f0f0f0;
+    --glow-color: #00ff99; /* Warna cahaya hijau muda */
+    --accent-color: #00aaff;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+/* --- Struktur Game --- */
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: #00000030;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s; /* Untuk efek guncangan */
+}
+
+.game-board {
+    width: 200px; /* 10 kolom */
+    height: 400px; /* 20 baris */
+    background-color: var(--board-bg);
+    border: 5px solid var(--accent-color);
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.3); 
+}
+
+/* --- Sel & Efek Balok (Glowing) --- */
+
+.cell {
+    border: 1px solid #333;
+    box-sizing: border-box;
+}
+
+.block {
+    border: none;
+    /* Efek Cahaya Lembut */
+    box-shadow: 0 0 5px var(--glow-color), 
+                inset 0 0 3px var(--glow-color);
+    transition: background-color 0.1s, box-shadow 0.1s;
+}
+
+/* --- Warna Balok (untuk visual) --- */
+.T { background-color: #800080; } /* Ungu */
+.I { background-color: #00ffff; } /* Cyan */
+.O { background-color: #ffff00; } /* Kuning */
+.L { background-color: #ffa500; } /* Orange */
+.J { background-color: #0000ff; } /* Biru */
+.S { background-color: #00ff00; } /* Hijau */
+.Z { background-color: #ff0000; } /* Merah */
+
+/* --- Efek Guncangan (Shake) --- */
+
+.shake {
+    animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* --- Kontrol Mobile Adaptif --- */
+
+.mobile-controls {
+    display: none; /* Default: Sembunyikan kontrol mobile */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.control-btn {
+    padding: 15px 20px;
+    font-size: 24px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Media Query: Tampilkan tombol hanya di layar kecil (HP/Tablet) */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex; /* Tampilkan di layar kecil */
+    }
+    .game-container {
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 80px; /* Ruang untuk tombol mobile */
+    }
+}

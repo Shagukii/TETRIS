@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Guncang & Glowing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="info-panel">
+            <h1>TETRIS</h1>
+            <div class="score-box">
+                <p>SKOR:</p>
+                <span id="score">0</span>
+            </div>
+            <div class="score-box">
+                <p>TERTINGGI:</p>
+                <span id="highScore">0</span>
+            </div>
+            <button id="startButton">▶️ MAIN</button>
+        </div>
+
+        <div id="gameBoard" class="game-board">
+            </div>
+
+        <div class="next-block-panel">
+            <p>SELANJUTNYA:</p>
+            <div id="nextBlock"></div>
+        </div>
+    </div>
+
+    <div id="mobileControls" class="mobile-controls">
+        <button id="rotateBtn" class="control-btn">🔄</button>
+        <button id="leftBtn" class="control-btn">◀️</button>
+        <button id="rightBtn" class="control-btn">▶️</button>
+        <button id="dropBtn" class="control-btn">⬇️</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
